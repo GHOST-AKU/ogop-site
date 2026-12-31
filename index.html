@@ -63,7 +63,13 @@
     header, footer, .tools { display: flex; align-items: center; justify-content: space-between; gap: 12px }
     header, footer { font-size: 14px; padding-block: clamp(8px, 2vh, 24px) }
     body > header { border-bottom: 1px dashed }
-    footer { border-top: 1px dashed; flex-wrap: wrap }
+    footer { display: block; border-top: 1px dashed }
+    .footer-status, .footer-credits, .footer-links {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px;
+    }
+    .footer-status, .footer-credits { justify-content: space-between }
+    .footer-credits { margin-top: 8px }
+    .footer-links a { padding: 4px 0 }
     a, button {
       background: #000;
       color: #fff;
@@ -123,7 +129,7 @@
     @media (max-width: 620px) {
       header, footer { font-size: 12px }
       .tools { gap: 3px; flex: none }
-      footer { justify-content: center }
+      .footer-status, .footer-credits { justify-content: flex-start }
       .keys { display: none }
       .guide-nav { gap: 0 4px; padding: 6px 0 }
       .guide-nav button { padding: 7px 5px; font-size: 12px }
@@ -274,10 +280,20 @@
     </div>
   </main>
   <footer>
-    <span>Open Game Ownership Protocol</span>
-    <span class="keys" id="home-keys"><span lang="zh">[↑↓] 选择　[Enter] 确认</span><span lang="en">[↑↓] Select　[Enter] Confirm</span></span>
-    <span class="keys" id="guide-keys" hidden><span lang="zh">[←→] 切换章节　[Esc] 返回</span><span lang="en">[←→] Change chapter　[Esc] Home</span></span>
-    <span>CORE 0.2 / DRAFT</span>
+    <div class="footer-status">
+      <span>OGOP / OPEN GAME OWNERSHIP PROTOCOL</span>
+      <span class="keys" id="home-keys"><span lang="zh">[↑↓] 选择　[Enter] 确认</span><span lang="en">[↑↓] Select　[Enter] Confirm</span></span>
+      <span class="keys" id="guide-keys" hidden><span lang="zh">[←→] 切换章节　[Esc] 返回</span><span lang="en">[←→] Change chapter　[Esc] Home</span></span>
+      <span>CORE 0.2 / DRAFT</span>
+    </div>
+    <div class="footer-credits">
+      <span><span lang="zh">由 GHOST_AKU 创建 · Open Gaming Oasis 出品</span><span lang="en">Created by GHOST_AKU · An Open Gaming Oasis project</span><br>© 2026 GHOST_AKU / Open Gaming Oasis</span>
+      <div class="footer-links">
+        <a href="https://github.com/GHOST-AKU/ogop-site">[ SOURCE ]</a>
+        <a href="https://github.com/GHOST-AKU/ogop-site/blob/main/NOTICE.md">[ LICENSES ]</a>
+        <a href="mailto:ghost.aku.ai@gmail.com">[ CONTACT ]</a>
+      </div>
+    </div>
   </footer>
   <script>
     const root = document.documentElement;
