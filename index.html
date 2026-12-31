@@ -82,13 +82,14 @@
     main nav > *::before { content: ">"; visibility: hidden }
     main nav .selected::before { visibility: visible }
     main nav > *::after { content: attr(data-key); margin-left: auto }
-    dialog { width: min(92%, 560px); color: #fff; background: #000; border: 1px solid; padding: 0 24px 24px }
+    dialog { width: min(92%, 560px); max-height: 90vh; color: #fff; background: #000; border: 1px solid; padding: 0 24px 24px }
     dialog::backdrop { background: #000 }
     dialog header { border-bottom: 1px dashed }
     dialog h2 { margin: 0; font-size: 18px }
     dialog button { width: 44px; font-size: 20px }
     dialog p { margin: 20px 0 0; display: flex; gap: 16px }
     dialog p::before { content: attr(data-number) }
+    dialog p strong { display: block; margin-bottom: 4px; font-weight: inherit }
     @media (max-width: 620px) {
       header, footer { font-size: 12px }
       .tools { gap: 3px; flex: none }
@@ -148,12 +149,13 @@
   </footer>
   <dialog aria-labelledby="principle">
     <header>
-      <h2 id="principle"><span lang="zh">一份许可，三种操作</span><span lang="en">One license, three actions</span></h2>
+      <h2 id="principle"><span lang="zh">了解 OGOP</span><span lang="en">About OGOP</span></h2>
       <form method="dialog"><button autofocus><span lang="zh" aria-label="关闭">×</span><span lang="en" aria-label="Close">×</span></button></form>
     </header>
-    <p data-number="01"><span lang="zh">换机时，用钱包授权新设备。只要游戏文件、验证材料和链上记录仍可取得，支持 OGOP 的游戏就能独立核验许可。</span><span lang="en">Use your wallet to authorize a new device. A compatible game can verify the license independently while its files, evidence and chain records remain available.</span></p>
-    <p data-number="02"><span lang="zh">断网后，设备可在凭证到期前启动本地游戏。依赖服务器的玩法仍需相应服务。</span><span lang="en">Play locally until your offline credential expires. Online features still depend on their servers.</span></p>
-    <p data-number="03"><span lang="zh">按发行条款转让许可。转让确认后，新持有人可以授权设备，旧设备的离线凭证可能暂时有效。</span><span lang="en">Transfer the license under its terms. Once confirmed, the new holder can authorize devices. Old offline credentials may remain valid briefly.</span></p>
+    <p data-number="01"><span lang="zh"><strong>这是什么？</strong>OGOP 是一个开放协议，让你的游戏许可可以独立于商店进行验证和管理。</span><span lang="en"><strong>What is it?</strong> OGOP is an open protocol for verifying and managing your game licenses independently of a store.</span></p>
+    <p data-number="02"><span lang="zh"><strong>基于什么技术？</strong>它使用区块链记录许可归属，用钱包签名授权设备，再由游戏在本地验证授权。</span><span lang="en"><strong>How does it work?</strong> A blockchain records license ownership. You authorize devices with a wallet signature, and the game verifies that authorization locally.</span></p>
+    <p data-number="03"><span lang="zh"><strong>可以做什么？</strong>你可以授权设备，在离线凭证有效期内游玩，并按游戏发行时的条款转让许可。</span><span lang="en"><strong>What can I do?</strong> Authorize devices, play offline while your credential is valid, and transfer a license under the game's published terms.</span></p>
+    <p data-number="04"><span lang="zh"><strong>怎么使用？</strong>选择支持 OGOP 的游戏，用钱包取得许可，再在游戏中连接同一钱包并授权设备。</span><span lang="en"><strong>How do I use it?</strong> Choose an OGOP-compatible game, obtain a license with your wallet, then connect the same wallet in the game and authorize your device.</span></p>
   </dialog>
   <script>
     const root = document.documentElement;
