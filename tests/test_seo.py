@@ -88,6 +88,9 @@ class SeoTests(unittest.TestCase):
             if parsed.path != "/":
                 self.assertTrue((ROOT / parsed.path.lstrip("/")).is_file())
 
+    def test_protocol_edition(self):
+        self.assertIn("<span>OGOP v0.1</span>", self.html)
+
     def test_custom_404_exists_and_links_home(self):
         page = (ROOT / "404.html").read_text(encoding="utf-8")
         self.assertIn('content="noindex"', page)
