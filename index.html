@@ -139,10 +139,23 @@
       .guide-diagram pre { font-size: 12px }
       .guide-controls div { gap: 8px }
     }
-    @media (max-height: 540px) and (min-width: 580px) {
+    @media (max-height: 800px) {
+      header, footer { padding-block: 1.2svh }
+      #home { padding-block: 1.5svh }
+      #home h1 { margin-top: 2.6svh; line-height: 1.25 }
+      .home-summary { margin-top: 1.3svh }
+      #home-menu { margin-top: 3svh }
+      #home-menu > * { padding-block: clamp(5px, 1.1svh, 9px) }
+    }
+    @media (max-height: 660px) {
+      .art { width: min(100%, 93svh) }
+      #home h1 { font-size: clamp(16px, 3.5svh, 23px) }
+      .footer-credits { margin-top: 4px }
+    }
+    @media (max-height: 580px) and (min-width: 700px) {
       main { grid-template-columns: 54% 42%; gap: 0 4%; align-items: end }
-      #home-menu { grid-area: 1 / 2 / 3 / 3; margin: auto }
-      h1 { font-size: 16px; align-self: start }
+      #home-menu { grid-area: 1 / 2 / 4 / 3; margin: auto }
+      #home h1 { font-size: 16px; align-self: start }
       header, footer, main { padding-block: 5px }
     }
   </style>
