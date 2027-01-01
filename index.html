@@ -60,16 +60,27 @@
       display: grid;
       grid-template-rows: auto 1fr auto;
     }
-    header, footer, .tools { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+    header, .tools { display: flex; align-items: center; justify-content: space-between; gap: 12px }
     header, footer { font-size: 14px; padding-block: clamp(8px, 2vh, 24px) }
     body > header { border-bottom: 1px dashed }
-    footer { display: block; border-top: 1px dashed }
-    .footer-status, .footer-credits, .footer-links {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px;
+    footer { border-top: 1px dashed; display: grid; gap: 6px }
+    .footer-status { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
+    .footer-links { display: flex; gap: 16px; justify-self: end; white-space: nowrap }
+    .footer-links a { padding: 5px 0 }
+    .footer-credits { display: flex; justify-content: space-between; color: #bbb; font-size: 12px }
+    @media (max-width: 1000px) {
+      .keys { display: none }
+      .footer-status { grid-template-columns: auto 1fr }
     }
-    .footer-status, .footer-credits { justify-content: space-between }
-    .footer-credits { margin-top: 8px }
-    .footer-links a { padding: 4px 0 }
+    @media (max-width: 720px) {
+      .footer-credits { flex-direction: column; align-items: center; text-align: center; text-wrap: balance }
+      .footer-status { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 24px }
+      .footer-links { gap: clamp(6px, 2vw, 14px) }
+      footer { gap: 3px }
+    }
+    @media (max-width: 480px) {
+      .footer-status { flex-direction: column }
+    }
     a, button {
       background: #000;
       color: #fff;
@@ -129,8 +140,6 @@
     @media (max-width: 620px) {
       header, footer { font-size: 12px }
       .tools { gap: 3px; flex: none }
-      .footer-status, .footer-credits { justify-content: flex-start }
-      .keys { display: none }
       .guide-nav { gap: 0 4px; padding: 6px 0 }
       .guide-nav button { padding: 7px 5px; font-size: 12px }
       .guide-panel { grid-template-columns: minmax(0, 1fr); gap: 25px; padding: 30px 0 }
@@ -150,7 +159,7 @@
     @media (max-height: 660px) {
       .art { width: min(100%, 93svh) }
       #home h1 { font-size: clamp(16px, 3.5svh, 23px) }
-      .footer-credits { margin-top: 4px }
+      footer { gap: 2px }
     }
     @media (max-height: 580px) and (min-width: 700px) {
       main { grid-template-columns: 54% 42%; gap: 0 4%; align-items: end }
@@ -294,18 +303,18 @@
   </main>
   <footer>
     <div class="footer-status">
-      <span>OGOP / OPEN GAME OWNERSHIP PROTOCOL</span>
+      <span>OGOP v0.1</span>
       <span class="keys" id="home-keys"><span lang="zh">[↑↓] 选择　[Enter] 确认</span><span lang="en">[↑↓] Select　[Enter] Confirm</span></span>
       <span class="keys" id="guide-keys" hidden><span lang="zh">[←→] 切换章节　[Esc] 返回</span><span lang="en">[←→] Change chapter　[Esc] Home</span></span>
-      <span>OGOP v0.1</span>
-    </div>
-    <div class="footer-credits">
-      <span><span lang="zh">由 GHOST_AKU 创建 · Open Gaming Oasis 出品</span><span lang="en">Created by GHOST_AKU · An Open Gaming Oasis project</span><br>© 2026 GHOST_AKU / Open Gaming Oasis</span>
       <div class="footer-links">
         <a href="https://github.com/GHOST-AKU/ogop-site">[ SOURCE ]</a>
         <a href="https://github.com/GHOST-AKU/ogop-site/blob/main/NOTICE.md">[ LICENSES ]</a>
         <a href="mailto:ghost.aku.ai@gmail.com">[ CONTACT ]</a>
       </div>
+    </div>
+    <div class="footer-credits">
+      <span><span lang="zh">由 GHOST_AKU 创建 · Open Gaming Oasis 出品</span><span lang="en">Created by GHOST_AKU · An Open Gaming Oasis project</span></span>
+      <span>© 2026 GHOST_AKU / Open Gaming Oasis</span>
     </div>
   </footer>
   <script>
